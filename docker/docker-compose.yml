@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  easr:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../reports:/app/reports
+      - ../config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Override default command
+    # command: ["--target", "example.com", "--output", "/app/reports"]

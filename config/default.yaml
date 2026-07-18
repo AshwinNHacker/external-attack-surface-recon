@@ -1,0 +1,60 @@
+# EASR Configuration
+# External Attack Surface Reconnaissance
+
+# Risk Scoring Matrix
+risk_matrix:
+  cvss_weight: 0.4
+  exposure_weight: 0.3
+  exploitability_weight: 0.2
+  business_impact_weight: 0.1
+  critical_threshold: 9.0
+  high_threshold: 7.0
+  medium_threshold: 4.0
+
+# Module Configurations
+modules:
+  subdomain_enum:
+    enabled: true
+    timeout: 300
+    rate_limit: 10
+    wordlists:
+      subdomains: "data/wordlists/subdomains.txt"
+
+  port_scan:
+    enabled: true
+    timeout: 600
+    rate_limit: 50
+
+  cloud_storage:
+    enabled: true
+    timeout: 300
+    rate_limit: 20
+
+  leaked_credentials:
+    enabled: true
+    timeout: 300
+    rate_limit: 10
+
+  technology_fingerprint:
+    enabled: true
+    timeout: 300
+    rate_limit: 15
+
+  ssl_tls_analysis:
+    enabled: true
+    timeout: 120
+    rate_limit: 5
+
+# Output Settings
+output:
+  default_format: "html,json"
+  include_evidence: true
+  max_findings_per_category: 50
+
+# API Keys (populate with your keys)
+api_keys:
+  shodan: ""
+  censys_id: ""
+  censys_secret: ""
+  virustotal: ""
+  github: ""
