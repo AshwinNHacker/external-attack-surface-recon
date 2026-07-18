@@ -112,4 +112,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-**Built for security professionals, by security professionals.**
+**Built for security professionals, by Ashwin N.**
